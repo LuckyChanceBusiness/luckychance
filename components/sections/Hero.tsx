@@ -12,7 +12,7 @@ export function Hero() {
             <h1 className="hero-title reveal" data-d="1">
               AI로 더 빠르게,<br />
               더 <span className="accent-word">합리적으로</span> <br />
-              <span className="underline">
+              <span className="hero-ul">
                 웹을 만듭니다
                 <svg viewBox="0 0 300 12" preserveAspectRatio="none">
                   <path d="M2 8 Q 75 2, 150 7 T 298 6" />
