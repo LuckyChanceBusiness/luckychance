@@ -1,3 +1,6 @@
+import { Nav } from "@/components/Nav";
+import { TechStrip } from "@/components/TechStrip";
+import { ScrollInit } from "@/components/ScrollInit";
 import { Hero } from "@/components/sections/Hero";
 import { WhyFast } from "@/components/sections/WhyFast";
 import { Services } from "@/components/sections/Services";
@@ -9,8 +12,12 @@ import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <div className="grain" aria-hidden="true" />
+      <ScrollInit />
+      <Nav />
       <Hero />
+      <TechStrip />
       <WhyFast />
       <Services />
       <Pricing />
@@ -18,6 +25,6 @@ export default function Home() {
       <FAQ />
       <Contact />
       <Footer />
-    </main>
+    </>
   );
 }

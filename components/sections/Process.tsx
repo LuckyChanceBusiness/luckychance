@@ -1,100 +1,40 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PROCESS_STEPS } from "@/lib/constants";
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-
 export function Process() {
+  const steps = [
+    { num: "01", title: "상담", desc: "숨고 메시지로 요구사항을 듣고, 무료 견적을 회신드려요.", dur: "1일" },
+    { num: "02", title: "요구사항 확정", desc: "스펙 문서를 공유하고, 일정·금액에 합의 후 계약합니다.", dur: "1–2일" },
+    { num: "03", title: "개발", desc: "매일 또는 격일로 진행 상황을 카톡·노션으로 공유해요.", dur: "1–3주" },
+    { num: "04", title: "검수 · 수정", desc: "약속된 횟수만큼 피드백을 반영합니다. 트래킹은 노션으로.", dur: "2–4일" },
+    { num: "05", title: "배포 · 인수인계", desc: "도메인·서버 세팅, 운영 가이드 영상까지 전달드려요.", dur: "1일" },
+  ];
+
   return (
-    <section className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeading
-            label="Process"
-            title="작업 프로세스"
-            subtitle="처음 문의부터 배포까지, 각 단계를 투명하게 진행합니다."
-          />
-        </motion.div>
+    <section className="proc-section" id="process">
+      <div className="wrap">
+        <div className="sect-head">
+          <div className="reveal">
+            <div className="eyebrow">작업 프로세스</div>
+            <h2 style={{ marginTop: 20 }}>
+              상담부터 배포까지,<br />
+              <span className="accent-word">5단계.</span>
+            </h2>
+          </div>
+          <p className="desc reveal" data-d="1">
+            각 단계마다 진행 상황을 투명하게 공유합니다. 의뢰인이 답답해하지 않도록, 매일 또는 격일로 업데이트해요.
+          </p>
+        </div>
 
-        {/* Desktop: horizontal timeline */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="hidden md:grid md:grid-cols-5 md:gap-4"
-        >
-          {PROCESS_STEPS.map((step, index) => (
-            <motion.div key={step.step} variants={itemVariants} className="relative flex flex-col items-center text-center">
-              {/* Connector line */}
-              {index < PROCESS_STEPS.length - 1 && (
-                <div
-                  aria-hidden
-                  className="absolute top-5 left-[calc(50%+20px)] right-0 h-px bg-slate-800"
-                />
-              )}
-              {/* Step circle */}
-              <div className="relative z-10 mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-indigo-500 bg-slate-950 text-sm font-bold text-indigo-400">
-                {step.step}
+        <div className="proc-wrap">
+          {steps.map((s, i) => (
+            <div key={s.num} className="proc-step reveal" data-d={i > 0 ? String(i) : undefined}>
+              <div className="step-num">
+                {s.num} <span className="small">/ 05</span>
               </div>
-              <p className="mb-1 text-sm font-semibold text-slate-100">{step.title}</p>
-              <p className="mb-2 text-xs leading-relaxed text-slate-500">{step.description}</p>
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-400">
-                {step.duration}
-              </span>
-            </motion.div>
+              <h4>{s.title}</h4>
+              <p>{s.desc}</p>
+              <div className="duration">{s.dur}</div>
+            </div>
           ))}
-        </motion.div>
-
-        {/* Mobile: vertical timeline */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="flex flex-col gap-0 md:hidden"
-        >
-          {PROCESS_STEPS.map((step, index) => (
-            <motion.div
-              key={step.step}
-              variants={itemVariants}
-              className="flex gap-4"
-            >
-              {/* Left: circle + line */}
-              <div className="flex flex-col items-center">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-indigo-500 bg-slate-950 text-xs font-bold text-indigo-400">
-                  {step.step}
-                </div>
-                {index < PROCESS_STEPS.length - 1 && (
-                  <div className="mt-1 flex-1 w-px bg-slate-800 min-h-[2rem]" />
-                )}
-              </div>
-              {/* Right: content */}
-              <div className="pb-8 pt-1">
-                <p className="mb-0.5 text-sm font-semibold text-slate-100">{step.title}</p>
-                <p className="mb-1 text-xs leading-relaxed text-slate-500">{step.description}</p>
-                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-400">
-                  {step.duration}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
