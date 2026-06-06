@@ -21,13 +21,11 @@ export function Nav() {
     <nav className="top" ref={navRef} id="nav">
       <div className="wrap nav-inner">
         <a href="#" className="logo">
-          <span className="mark">v</span>
-          <span>
-            vibestack
-            <span style={{ color: "var(--ink-3)", fontWeight: 400 }}>.dev</span>
-          </span>
+          <span className="mark">L</span>
+          <span>LuckyChance</span>
         </a>
         <div className="nav-links">
+          <a href="#about">소개</a>
           <a href="#why">차별화</a>
           <a href="#services">서비스</a>
           <a href="#pricing">가격</a>

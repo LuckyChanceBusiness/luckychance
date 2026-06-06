@@ -377,6 +377,15 @@ h1.hero-title .hero-ul svg {
 }
 @media (max-width: 880px) { .why-grid { grid-template-columns: 1fr; } }
 
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; } }
+.about-grid .why-card { min-height: 240px; }
+
 .why-card {
   background: var(--bg-card);
   border: 1px solid var(--line);

@@ -2,6 +2,7 @@ import { Nav } from "@/components/Nav";
 import { TechStrip } from "@/components/TechStrip";
 import { ScrollInit } from "@/components/ScrollInit";
 import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
 import { WhyFast } from "@/components/sections/WhyFast";
 import { Services } from "@/components/sections/Services";
 import { Pricing } from "@/components/sections/Pricing";
@@ -17,6 +18,7 @@ export default function Home() {
       <ScrollInit />
       <Nav />
       <Hero />
+      <About />
       <TechStrip />
       <WhyFast />
       <Services />

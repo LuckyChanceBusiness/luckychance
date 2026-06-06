@@ -1,3 +1,5 @@
+import { CONTACT_LINKS, SITE_CONFIG } from "@/lib/constants";
+
 export function Contact() {
   return (
     <section
@@ -34,11 +36,11 @@ export function Contact() {
               <span className="ch-arrow">↗</span>
             </div>
           </a>
-          <a href="#" className="ch-card reveal" data-d="2">
+          <a href={CONTACT_LINKS.email} className="ch-card reveal" data-d="2">
             <div className="ch-name">이메일</div>
             <div className="ch-desc">긴 요구사항을 정리해서 보내주세요.</div>
             <div className="ch-foot">
-              <span>HELLO@VIBESTACK.DEV</span>
+              <span>{SITE_CONFIG.email.toUpperCase()}</span>
               <span className="ch-arrow">↗</span>
             </div>
           </a>

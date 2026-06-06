@@ -1,10 +1,11 @@
 // TODO: 카피 검토 — 실제 운영 전 전체 텍스트 검수 필요
 
 export const SITE_CONFIG = {
-  name: "[상호명]", // TODO: 실제 상호명 교체
+  name: "LuckyChance",
   representativeName: "[대표자명]", // TODO: 실제 대표자명 교체
   phone: "010-0000-0000", // TODO: 실제 연락처 교체
-  email: "hello@example.com", // TODO: 실제 이메일 교체
+  email: "luckychance.dev@gmail.com",
+  url: "https://luckychance.vercel.app",
 };
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
@@ -258,5 +259,47 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const CONTACT_LINKS = {
   soomgo: "#", // TODO: 실제 숨고 프로필 링크 교체
   kakao: "#", // TODO: 실제 카카오 오픈채팅 링크 교체
-  email: "mailto:hello@example.com", // TODO: 실제 이메일 교체
+  email: `mailto:${SITE_CONFIG.email}`,
 };
+
+// ─── About / Founder ─────────────────────────────────────────────────────────
+
+export type Credential = {
+  badge: string;
+  title: string;
+  description: string;
+};
+
+export const ABOUT = {
+  eyebrow: "FOUNDER",
+  headline: "아이디어를 실제 매출로 바꿔 본\n개발자가 만듭니다",
+  description:
+    "핀테크에서 회계·정산 시스템을, AI 교육회사에서 매출·리드 운영을 직접 개발하고 운영했습니다. 같은 손이 만들고, 같은 손이 책임집니다.",
+};
+
+export const CREDENTIALS: Credential[] = [
+  {
+    badge: "EX-TOSS",
+    title: "전직 TOSS 개발자",
+    description:
+      "국내 최고 수준의 코드 리뷰·운영 기준을 거치며 단단한 엔지니어링 감각을 다져왔습니다.",
+  },
+  {
+    badge: "FINTECH",
+    title: "회계 · 정산 시스템 개발",
+    description:
+      "돈이 오가는 영역에서 0.01원도 틀리지 않는 정확성과 트랜잭션 설계를 다뤄왔습니다.",
+  },
+  {
+    badge: "8 YEARS",
+    title: "백엔드 개발 경력 8년",
+    description:
+      "스타트업·대기업을 거치며 작은 MVP부터 트래픽이 큰 서비스까지 직접 설계하고 운영했습니다.",
+  },
+  {
+    badge: "AI · OPS",
+    title: "AI 교육회사 매출 시스템 운영",
+    description:
+      "리드 관리·영업 관리·대시보드를 바이브코딩으로 직접 만들고, 지금도 지속 운영하고 있습니다.",
+  },
+];
