@@ -1,3 +1,5 @@
+import { DashboardMock, DashboardAlert } from "@/components/visuals/DashboardMock";
+
 export function Hero() {
   return (
     <section className="hero" id="hero">
@@ -51,38 +53,8 @@ export function Hero() {
           </div>
 
           <div className="hero-visual reveal" data-d="2">
-            <div className="hv-card hv-main">
-              <div className="titlebar">
-                <span /><span /><span />
-                <span className="url">~/projects/your-app</span>
-              </div>
-              <div className="code">
-                <span className="ln"><span className="c">{"// 의뢰: 카페 예약 시스템"}</span></span>
-                <span className="ln"><span className="c">{"// 일정: 14일 — Day 3"}</span></span>
-                <span className="ln">&nbsp;</span>
-                <span className="ln"><span className="k">export async function</span> <span className="f">bookSlot</span>(</span>
-                <span className="ln">&nbsp;&nbsp;<span className="k">date</span>{": Date,"}</span>
-                <span className="ln">&nbsp;&nbsp;<span className="k">customer</span>{": Customer,"}</span>
-                <span className="ln">{") {"}</span>
-                <span className="ln">&nbsp;&nbsp;<span className="k">const</span>{" slot = "}<span className="k">await</span> <span className="f">findSlot</span>(date)</span>
-                <span className="ln">&nbsp;&nbsp;<span className="k">if</span>{" (!slot.available) {"}</span>
-                <span className="ln">&nbsp;&nbsp;&nbsp;&nbsp;<span className="k">throw new</span> <span className="f">SlotTaken</span>(<span className="s">{"'이미 예약됨'"}</span>)</span>
-                <span className="ln">&nbsp;&nbsp;{"}"}</span>
-                <span className="ln">&nbsp;&nbsp;<span className="k">return</span> <span className="f">reserve</span>(slot, customer)<span className="cursor" /></span>
-                <span className="ln">{"}"}</span>
-              </div>
-            </div>
-            <div className="hv-card hv-mini">
-              <div className="label">Build Status — 14:32</div>
-              <div className="row"><span className="check" /><span>회원가입 / 로그인</span></div>
-              <div className="row"><span className="check" /><span>예약 캘린더 UI</span></div>
-              <div className="row"><span className="check" /><span>결제 (토스페이먼츠)</span></div>
-              <div className="row" style={{ opacity: 0.5 }}>
-                <span className="check" style={{ background: "var(--ink-3)" }} />
-                <span>관리자 페이지</span>
-              </div>
-            </div>
-            <div className="hv-tag">⚡ 어제까지 → 오늘 배포</div>
+            <DashboardMock />
+            <DashboardAlert />
           </div>
         </div>
       </div>

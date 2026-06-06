@@ -109,8 +109,8 @@ export function Services() {
                 </div>
                 <div className="chart">
                   <svg viewBox="0 0 200 60" preserveAspectRatio="none">
-                    <path d="M0,45 Q20,40 40,35 T80,28 T120,20 T160,15 T200,10" fill="none" stroke="oklch(0.52 0.19 258)" strokeWidth="1.5" />
-                    <path d="M0,45 Q20,40 40,35 T80,28 T120,20 T160,15 T200,10 L200,60 L0,60 Z" fill="oklch(0.52 0.19 258 / 0.12)" />
+                    <path d="M0,45 Q20,40 40,35 T80,28 T120,20 T160,15 T200,10" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+                    <path d="M0,45 Q20,40 40,35 T80,28 T120,20 T160,15 T200,10 L200,60 L0,60 Z" style={{ fill: "var(--accent)", fillOpacity: 0.12 }} />
                   </svg>
                 </div>
               </div>
